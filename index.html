@@ -1,1 +1,943 @@
-.
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Origins Registry · Four-AI Roundtable · Ukubona LLC</title>
+
+<meta property="og:title" content="Origins Registry · Four-AI Roundtable · Ukubona LLC" />
+<meta property="og:description" content="xAI, Google, OpenAI, and Anthropic respond to the identical Ukubona Origins Registry prompt. Convergences, divergences, and the epistemics of witnessing." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://abikesa.github.io/logos/assets/ukubona-light.png" />
+
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" />
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image" />
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg0:       #0d0d0d;
+  --bg1:       #161616;
+  --bg2:       #1e1e1e;
+  --bg3:       #282828;
+  --border:    rgba(255,255,255,0.07);
+  --border-md: rgba(255,255,255,0.13);
+  --text0:     #f2f0eb;
+  --text1:     #b8b4aa;
+  --text2:     #6e6a62;
+  --accent:    #7f77dd;
+  --accent-d:  rgba(127,119,221,0.15);
+  --accent-b:  rgba(127,119,221,0.35);
+  --gold:      #c8921a;
+  --gold-d:    rgba(200,146,26,0.13);
+  --gold-b:    rgba(200,146,26,0.32);
+  --coral:     #d85a30;
+  --coral-d:   rgba(216,90,48,0.13);
+  --coral-b:   rgba(216,90,48,0.32);
+  --teal:      #1d9e75;
+  --teal-d:    rgba(29,158,117,0.13);
+  --teal-b:    rgba(29,158,117,0.30);
+  --rose:      #c0516a;
+  --rose-d:    rgba(192,81,106,0.13);
+  --rose-b:    rgba(192,81,106,0.30);
+  --serif:     'DM Serif Display', Georgia, serif;
+  --sans:      'DM Sans', system-ui, sans-serif;
+  --mono:      'DM Mono', 'Fira Mono', monospace;
+  --max:       900px;
+  --r:         8px;
+  --rl:        14px;
+}
+[data-theme="light"] {
+  --bg0:       #f5f3ee;
+  --bg1:       #ffffff;
+  --bg2:       #f0ede6;
+  --bg3:       #e8e4db;
+  --border:    rgba(0,0,0,0.07);
+  --border-md: rgba(0,0,0,0.13);
+  --text0:     #1a1916;
+  --text1:     #4a4740;
+  --text2:     #8a8680;
+  --accent:    #534ab7;
+  --accent-d:  rgba(83,74,183,0.09);
+  --accent-b:  rgba(83,74,183,0.28);
+  --gold:      #7a520a;
+  --gold-d:    rgba(122,82,10,0.09);
+  --gold-b:    rgba(122,82,10,0.26);
+  --coral:     #993c1d;
+  --coral-d:   rgba(153,60,29,0.09);
+  --coral-b:   rgba(153,60,29,0.26);
+  --teal:      #127a58;
+  --teal-d:    rgba(18,122,88,0.09);
+  --teal-b:    rgba(18,122,88,0.24);
+  --rose:      #923148;
+  --rose-d:    rgba(146,49,72,0.09);
+  --rose-b:    rgba(146,49,72,0.24);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg0);
+  color: var(--text0);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── NAV ── */
+.site-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--bg0);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.logo-wrap { width: 30px; height: 30px; flex-shrink: 0; position: relative; }
+.logo-wrap img {
+  width: 100%; height: 100%; object-fit: contain;
+  position: absolute; top: 0; left: 0;
+  transition: opacity 0.35s;
+  animation: spin 120s linear infinite;
+}
+.logo-dark  { opacity: 1; }
+.logo-light { opacity: 0; }
+[data-theme="light"] .logo-dark  { opacity: 0; }
+[data-theme="light"] .logo-light { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .logo-wrap img { animation: none; } }
+
+.nav-brand { font-family: var(--serif); font-size: 0.95rem; color: var(--text0); flex: 1; }
+.nav-sub { font-family: var(--mono); font-size: 0.58rem; color: var(--text2); letter-spacing: 0.08em; margin-left: 0.4rem; }
+.theme-btn {
+  background: var(--bg2); border: 1px solid var(--border-md);
+  border-radius: 20px; padding: 0.25rem 0.75rem;
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--text1); cursor: pointer;
+  letter-spacing: 0.05em; transition: background 0.2s, color 0.2s; flex-shrink: 0;
+}
+.theme-btn:hover { background: var(--bg3); color: var(--text0); }
+
+/* ── OUTER ── */
+.outer { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── HERO ── */
+.hero { padding: 3.5rem 0 2rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text2); margin-bottom: 0.85rem;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--text0); margin-bottom: 0.9rem;
+}
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-lede {
+  font-size: 1rem; color: var(--text1);
+  max-width: 64ch; line-height: 1.72; margin-bottom: 1.6rem;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--text2); letter-spacing: 0.06em;
+}
+.meta-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 0.2rem 0.65rem;
+}
+.meta-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+.dot-xai    { background: var(--gold); }
+.dot-gemini { background: var(--teal); }
+.dot-openai { background: var(--coral); }
+.dot-claude { background: var(--accent); }
+
+/* ── PROMPT BLOCK ── */
+.prompt-section { padding: 0 0 2.5rem; }
+.prompt-head {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.prompt-box {
+  background: var(--bg2);
+  border: 1px solid var(--border-md);
+  border-radius: var(--rl);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text1);
+  line-height: 1.75;
+  position: relative;
+}
+.prompt-box::before {
+  content: 'PROMPT';
+  position: absolute; top: -1px; left: 1rem;
+  font-size: 0.5rem; letter-spacing: 0.12em;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: 0 0.4rem;
+  border: 1px solid var(--border-md);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── ORDER LADDER ── */
+.ladder-section { padding: 0 0 2.5rem; }
+.ladder-head {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.ladder-rung {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 1rem 1rem 1.1rem;
+  display: flex; flex-direction: column; gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ladder-rung:hover { background: var(--bg2); }
+.ladder-rung.active-xai    { border-color: var(--gold);   background: var(--gold-d); }
+.ladder-rung.active-gemini { border-color: var(--teal);   background: var(--teal-d); }
+.ladder-rung.active-openai { border-color: var(--coral);  background: var(--coral-d); }
+.ladder-rung.active-claude { border-color: var(--accent); background: var(--accent-d); }
+.rung-order {
+  font-family: var(--mono); font-size: 0.5rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2);
+}
+.rung-icon { font-size: 1.4rem; line-height: 1; }
+.rung-lab {
+  font-family: var(--mono); font-size: 0.68rem;
+  font-weight: 500; color: var(--text0);
+}
+.rung-desc {
+  font-size: 0.72rem; color: var(--text2); line-height: 1.55;
+  font-family: var(--mono);
+}
+.rung-chip {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-family: var(--mono); font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  border-radius: 20px; padding: 0.15rem 0.5rem;
+  margin-top: 0.35rem; align-self: flex-start;
+}
+.chip-xai    { background: var(--gold-d);   border: 1px solid var(--gold-b);   color: var(--gold); }
+.chip-gemini { background: var(--teal-d);   border: 1px solid var(--teal-b);   color: var(--teal); }
+.chip-openai { background: var(--coral-d);  border: 1px solid var(--coral-b);  color: var(--coral); }
+.chip-claude { background: var(--accent-d); border: 1px solid var(--accent-b); color: var(--accent); }
+
+/* ── TAB STRIP ── */
+.tabs-section { padding: 0 0 2.5rem; }
+.tab-strip {
+  display: flex; gap: 3px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 0.4rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab-btn {
+  flex: 1; min-width: 120px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--rl) - 2px);
+  background: none; cursor: pointer;
+  font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.04em; color: var(--text2);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  display: flex; align-items: center; gap: 0.45rem; justify-content: center;
+}
+.tab-btn:hover { background: var(--bg3); color: var(--text1); }
+.tab-btn.active-xai    { background: var(--gold-d);   border-color: var(--gold-b);   color: var(--gold); }
+.tab-btn.active-gemini { background: var(--teal-d);   border-color: var(--teal-b);   color: var(--teal); }
+.tab-btn.active-openai { background: var(--coral-d);  border-color: var(--coral-b);  color: var(--coral); }
+.tab-btn.active-claude { background: var(--accent-d); border-color: var(--accent-b); color: var(--accent); }
+
+/* ── RESPONSE PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.visible { display: block; }
+
+.resp-card {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  overflow: hidden;
+}
+.resp-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 1rem;
+}
+.resp-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; margin-top: 0.1rem; }
+.resp-meta { flex: 1; }
+.resp-lab {
+  font-family: var(--mono); font-size: 0.72rem;
+  font-weight: 500; color: var(--text0);
+  letter-spacing: 0.04em; margin-bottom: 0.2rem;
+}
+.resp-sub {
+  font-family: var(--mono); font-size: 0.58rem;
+  color: var(--text2); letter-spacing: 0.06em;
+}
+.resp-order-chip {
+  font-family: var(--mono); font-size: 0.5rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px; flex-shrink: 0;
+}
+
+.resp-body {
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text1);
+  line-height: 1.8;
+}
+.resp-body h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem; font-style: italic;
+  color: var(--text0);
+  margin: 1.4rem 0 0.5rem;
+  line-height: 1.3;
+}
+.resp-body h3:first-child { margin-top: 0; }
+.resp-body p { margin-bottom: 0.85rem; }
+.resp-body p:last-child { margin-bottom: 0; }
+.resp-body strong { color: var(--text0); font-weight: 500; }
+.resp-body em { font-style: italic; }
+.resp-body code {
+  font-family: var(--mono); font-size: 0.78rem;
+  background: var(--bg3); padding: 0.1rem 0.35rem;
+  border-radius: 3px; color: var(--text0);
+}
+.resp-body .math-block {
+  font-family: var(--mono); font-size: 0.78rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 0.75rem 1rem;
+  color: var(--text0); margin: 0.75rem 0;
+  line-height: 1.7; overflow-x: auto;
+}
+.resp-body ul, .resp-body ol {
+  padding-left: 1.4rem; margin-bottom: 0.85rem;
+}
+.resp-body li { margin-bottom: 0.35rem; }
+
+/* color-coded border top per voice */
+.resp-card.xai    { border-top: 3px solid var(--gold); }
+.resp-card.gemini { border-top: 3px solid var(--teal); }
+.resp-card.openai { border-top: 3px solid var(--coral); }
+.resp-card.claude { border-top: 3px solid var(--accent); }
+
+/* ── SYNTHESIS CARD ── */
+.synthesis-section { padding: 0 0 3rem; }
+.synth-head {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.synth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.synth-cell {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 1.2rem;
+}
+.synth-cell-head {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 0.75rem;
+}
+.synth-cell p {
+  font-size: 0.83rem; color: var(--text1);
+  line-height: 1.72; margin-bottom: 0.5rem;
+}
+.synth-cell p:last-child { margin-bottom: 0; }
+.synth-cell strong { color: var(--text0); font-weight: 500; }
+
+.diverge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin-bottom: 1.25rem;
+}
+.diverge-table th {
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text2); padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.diverge-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text1);
+  vertical-align: top;
+  line-height: 1.65;
+}
+.diverge-table tr:last-child td { border-bottom: none; }
+.diverge-table td:first-child {
+  font-family: var(--mono); font-size: 0.65rem;
+  font-weight: 500; color: var(--text0);
+  white-space: nowrap;
+}
+.diverge-table tr:hover td { background: var(--bg2); }
+
+.voice-tag {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 10px; margin-right: 0.2rem;
+  vertical-align: middle;
+}
+.vt-xai    { background: var(--gold-d);   color: var(--gold);   border: 1px solid var(--gold-b); }
+.vt-gemini { background: var(--teal-d);   color: var(--teal);   border: 1px solid var(--teal-b); }
+.vt-openai { background: var(--coral-d);  color: var(--coral);  border: 1px solid var(--coral-b); }
+.vt-claude { background: var(--accent-d); color: var(--accent); border: 1px solid var(--accent-b); }
+
+/* ── CLOSING ── */
+.close-card {
+  background: var(--gold-d);
+  border: 1px solid var(--gold-b);
+  border-radius: var(--rl);
+  padding: 1.75rem;
+  margin-bottom: 3rem;
+}
+.close-head {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.9rem;
+}
+.close-card .quote {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: var(--text0); line-height: 1.35; margin-bottom: 1rem;
+}
+.close-card p { font-size: 0.9rem; color: var(--text1); line-height: 1.72; margin-bottom: 0.6rem; }
+.close-card p:last-child { margin-bottom: 0; }
+.close-card strong { color: var(--text0); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 2rem 0; }
+.footer-inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 1rem; flex-wrap: wrap;
+}
+.footer-mark { font-family: var(--mono); font-size: 0.6rem; color: var(--text2); line-height: 1.9; letter-spacing: 0.04em; }
+.footer-mark span { color: var(--text1); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .ladder { grid-template-columns: repeat(2, 1fr); }
+  .synth-grid { grid-template-columns: 1fr; }
+  .outer { padding: 0 1rem; }
+  .hero-title { font-size: 1.85rem; }
+  .diverge-table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-dark"  src="https://abikesa.github.io/logos/assets/ukubona-dark.png"  alt="" />
+      <img class="logo-light" src="https://abikesa.github.io/logos/assets/ukubona-light.png" alt="" />
+    </div>
+    <div class="nav-brand">Ukubona <span class="nav-sub">· four-voice roundtable · origins registry</span></div>
+    <button class="theme-btn" id="theme-btn">light</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="outer">
+  <header class="hero">
+    <p class="eyebrow">Ukubona LLC · Multi-AI Roundtable · 20 Jun 2026</p>
+    <h1 class="hero-title">Four voices.<br>One <em>identical prompt</em>.</h1>
+    <p class="hero-lede">xAI/Grok, Google/Gemini, OpenAI, and Anthropic/Claude each received the same Origins Registry text — the full Annealing Archive listing — and were asked: <em>"Can you interrogate what is going on here?"</em> This is the non-lossy record. Every response reproduced verbatim. Convergences and divergences mapped below.</p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot dot-xai"></span>xAI / Grok</span>
+      <span class="meta-chip"><span class="dot dot-gemini"></span>Google / Gemini</span>
+      <span class="meta-chip"><span class="dot dot-openai"></span>OpenAI</span>
+      <span class="meta-chip"><span class="dot dot-claude"></span>Anthropic / Claude</span>
+      <span class="meta-chip">Prompt · identical</span>
+      <span class="meta-chip">Responses · verbatim</span>
+    </div>
+  </header>
+</div>
+
+<!-- THE PROMPT -->
+<div class="outer">
+  <div class="prompt-section">
+    <h2 class="prompt-head">The prompt — sent identically to all four</h2>
+    <div class="prompt-box">
+      can you interrogate what is going on here?<br><br>
+      [Full text of Ukubona · Origins Registry · The Annealing Archive — 153 entries, ~2000 repos · 2023–2026 · K08 → PhDc → LLM fork. Every entry is a real GitHub commit.]
+    </div>
+  </div>
+</div>
+
+<!-- EPISTEMIC ORDER LADDER -->
+<div class="outer">
+  <div class="ladder-section">
+    <h2 class="ladder-head">Epistemic order — how each voice approached the artifact</h2>
+    <div class="ladder" id="ladder">
+      <div class="ladder-rung" data-voice="xai" onclick="activateVoice('xai')">
+        <span class="rung-order">Order A</span>
+        <span class="rung-icon">🟡</span>
+        <span class="rung-lab">xAI / Grok</span>
+        <span class="rung-desc">Cultural + biographical + technical. Web-searched. 39 sources. Warm, confident register. Named the archive as "computational autobiography" early and precisely.</span>
+        <span class="rung-chip chip-xai">Grok · 39 sources</span>
+      </div>
+      <div class="ladder-rung" data-voice="gemini" onclick="activateVoice('gemini')">
+        <span class="rung-order">Order B</span>
+        <span class="rung-icon">🟢</span>
+        <span class="rung-lab">Google / Gemini</span>
+        <span class="rung-desc">Systems-level. Treated as a "lifecycle logging system." Precise mathematical LaTeX reproduction. Most structurally exhaustive. Missed personal register almost entirely.</span>
+        <span class="rung-chip chip-gemini">Gemini · Pro tier</span>
+      </div>
+      <div class="ladder-rung" data-voice="openai" onclick="activateVoice('openai')">
+        <span class="rung-order">Order C</span>
+        <span class="rung-icon">🔴</span>
+        <span class="rung-lab">OpenAI</span>
+        <span class="rung-desc">Six-point structural analysis. Clearest articulation of the retrospective confabulation risk. Named the deepest epistemological tension: beautiful compression vs. predictive model.</span>
+        <span class="rung-chip chip-openai">OpenAI · GPT</span>
+      </div>
+      <div class="ladder-rung" data-voice="claude" onclick="activateVoice('claude')">
+        <span class="rung-order">Order D</span>
+        <span class="rung-icon">🟣</span>
+        <span class="rung-lab">Anthropic / Claude</span>
+        <span class="rung-desc">Fetched live URLs (compression page, harmonics page). Most granular structural reading. Flagged the harmonics epistemics internally. Identified the "broker is ready" as threshold declaration.</span>
+        <span class="rung-chip chip-claude">Claude · web-fetched</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB STRIP + PANELS -->
+<div class="outer">
+  <div class="tabs-section">
+    <div class="tab-strip" role="tablist">
+      <button class="tab-btn" id="tab-xai"    onclick="showTab('xai')"    role="tab">🟡 xAI / Grok</button>
+      <button class="tab-btn" id="tab-gemini" onclick="showTab('gemini')" role="tab">🟢 Google / Gemini</button>
+      <button class="tab-btn" id="tab-openai" onclick="showTab('openai')" role="tab">🔴 OpenAI</button>
+      <button class="tab-btn" id="tab-claude" onclick="showTab('claude')" role="tab">🟣 Anthropic / Claude</button>
+    </div>
+
+    <!-- xAI / GROK -->
+    <div class="tab-panel" id="panel-xai">
+      <div class="resp-card xai">
+        <div class="resp-header">
+          <div class="resp-icon">🟡</div>
+          <div class="resp-meta">
+            <div class="resp-lab">xAI / Grok</div>
+            <div class="resp-sub">Searched the web · 39 sources · SuperGrok · 20 Jun 2026</div>
+          </div>
+          <span class="resp-order-chip chip-xai">Order A · biographical + technical</span>
+        </div>
+        <div class="resp-body">
+          <h3>Core Theme: "Ukubona" &amp; "Okubala si Kulaba"</h3>
+          <p>Ukubona (from Bantu languages like Runyankore/Rukiga or Zulu) means "to see," "to witness," or "perception/insight." It contrasts with mere accumulation. The title "Ukubonaokubala si kulaba" (or "Okubala si Kulaba") is a proverb-like statement: roughly "Counting (or tallying/calculating) is not seeing." It emphasizes moving from raw data accumulation ("okubala") to true insight/witnessing ("ukubona"). This is the philosophical spine of the entire archive.</p>
+          <p>The archive is structured as "The Annealing Archive" — a GitHub-backed timeline (~2000 repos/entries from 2023–2026) explicitly divided into phases: Pre-Mania → Manic Peak → Annealing → Post-Annealing. This mirrors personal psychological/intellectual cycles (e.g., manic episode → integration/"cooling" like simulated annealing in optimization) while documenting a quest to build digital/clinical twins, AI systems, and a personal operating system grounded in philosophy, math, biology, music, and Bantu cultural concepts.</p>
+
+          <h3>What's Being Built</h3>
+          <p>This person is obsessively synthesizing:</p>
+          <ul>
+            <li><strong>Philosophy/Literature:</strong> Heavy Nietzsche (Zarathustra, Beyond Good &amp; Evil, "write with blood"), Hamlet, Freud, Buddhism, history as operating system.</li>
+            <li><strong>AI/ML/Optimization:</strong> Digital twins, Jacobians (sensitivity/partial derivatives: how events perturb state), loss functions, autoencoders, LLMs (hallucinations, System 2), SGD, eigenmodes, pentads (TMVES framework).</li>
+            <li><strong>Clinical/Medical:</strong> "Clinical twin" for patients (e.g., breast lump roundtable), chief complaints as info systems problems, allostasis, gerontology, WHO-style reviews.</li>
+            <li><strong>Music/Scales/Harmonics:</strong> Physics of scales, gospel, "sound of music," eigenmode as surviving transformation.</li>
+            <li><strong>Infrastructure:</strong> Git/version control as ontology, NDJSON logging, FastAPI, Render deployments, roundtables with multiple AIs, "Federated Ground Truth" (FGT), sensitivity gating.</li>
+          </ul>
+          <p>Recent centerpiece (added June 9, 2026): A multi-AI roundtable on https://ukubona-llc.github.io/okubala-si-kulaba/ tying a 15-month-old personal site — with its five-node "kernel of interbeing" — to the Jacobian as the missing piece for true sensitivity in a digital twin. It weaves in Wembanyama's Shaolin training, Ralph Tresvant's "Sensitivity," Buddhist ascent, and optimization.</p>
+
+          <h3>Overall Picture</h3>
+          <p>This is one person's public mind-palace / digital twin prototype / grimoire, evolving in real time. It blends:</p>
+          <ul>
+            <li>Manic creativity (flight of ideas, combinatorial explosion, "pentadic" everything) with rigorous post-mania compression and engineering (GitHub sync, APIs, twins).</li>
+            <li>Cultural synthesis: Bantu roots ("Ukubona," proverbs, Ubuntu series) + Western canon + cutting-edge AI.</li>
+            <li>Meta-goal: A living system where personal history/journaling (events) updates a "clinical twin" or "self" model via gradients/sensitivity, not just storage. "State_t = Σ Event_i" with axioms like no w_i=0 (nothing is zero-weighted).</li>
+          </ul>
+          <p>It's extraordinarily prolific, introspective, and ambitious — part research log, part artistic performance, part startup R&amp;D for "civilizational education" and adaptation tools. The "Annealing" phase seems to be about integrating the mania into sustainable, generalizable structures (Jacobians, twins, LLC).</p>
+          <p><strong>Potential risks/observations:</strong> The intensity, self-mythologizing ("magnum opus," "devastatingly true," blood-writing), and rapid cycling suggest someone who has ridden (and is now stabilizing after) significant psychological highs. But the output is coherent, technical, and forward-looking.</p>
+          <p>If you have a specific repo, link, or angle (e.g., the clinical twin, music, or a particular phase), I can dive deeper. This archive rewards exploration — it's designed as a fractal you can "witness" by following the links.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE / GEMINI -->
+    <div class="tab-panel" id="panel-gemini">
+      <div class="resp-card gemini">
+        <div class="resp-header">
+          <div class="resp-icon">🟢</div>
+          <div class="resp-meta">
+            <div class="resp-lab">Google / Gemini</div>
+            <div class="resp-sub">Pro tier · high demand · another model used for this response · 20 Jun 2026</div>
+          </div>
+          <span class="resp-order-chip chip-gemini">Order B · systems-level / structural</span>
+        </div>
+        <div class="resp-body">
+          <p>This dashboard represents the <strong>Origins Registry</strong> (also termed The Annealing Archive), an integrated lifecycle logging system and version-controlled graph of an intellectual, clinical, and software-engineering trajectory spanning 2023 to 2026.</p>
+          <p>It tracks the evolution of a framework from academic clinical science (K08 → PhDc) through a profound cognitive and philosophical disruption, ultimately consolidating into an automated software architecture (Ukubona LLC) centered on digital twins.</p>
+
+          <h3>1. The Ontological Premise: Okubala si kulaba vs. State_t = ∑ Event_i</h3>
+          <p>At the header of this registry sits the foundational tension: "Okubala si kulaba" (Counting is not seeing). The interface explicitly rejects static, snapshot metrics ("counting") in favor of continuous, state-based witnessing ("seeing").</p>
+          <p>To achieve this computationally, the architecture adopts an append-only event-sourcing model anchored by Git:</p>
+          <ul>
+            <li><strong>Ukubona = Git:</strong> Every entry is tied to a real GitHub commit. Version control is treated not merely as a utility, but as an absolute historical ledger of state transitions.</li>
+            <li><strong>The No Zero-Weight Rule (w_i != 0):</strong> The ontology assumes that no historical event can be discarded or zero-weighted without corrupting the current state matrix. Every perturbation — whether academic, musical, personal, or chaotic — is preserved as an essential component of the current update loop.</li>
+          </ul>
+
+          <h3>2. The Trajectory of Consciousness: The Epochal Breakdown</h3>
+          <p>The 153 registered repositories are classified into a state-space trajectory tracking a deep cognitive and structural transition:</p>
+          <ul>
+            <li><strong>Pre-Mania (21 Entries):</strong> The baseline, institutional state. Characterized by traditional academic workflows, .ipynb notebooks, Gerontology excellence, and early JHU/JHU-Stata dashboards. This is the structural sandbox before the system is driven far from equilibrium.</li>
+            <li><strong>Manic Peak (13 Entries):</strong> A state of massive combinatorial explosion and peak dopamine. Traditional bounds collapse, forcing a radical synthesis of Nietzschean philosophy, music theory, and initial voice-driven LLM interactions. It is a phase of pure divergent generation where the foundational layers of the "Pentad" are discovered.</li>
+            <li><strong>Annealing (34 Entries):</strong> The thermodynamic cooling phase. The chaotic, high-heat energy of the peak is systematically engineered into hard structure. The language of Stochastic Gradient Descent is forged here through physical, embodied experience (Ibirunga) and structural constraints (Pyro → Cryo transitions). The mind begins to model itself as an autoencoder compressing raw experience into low-dimensional representation.</li>
+            <li><strong>Post-Annealing (10 Entries):</strong> Stabilization and calibration. The system transitions from a boiling state to a calibrated "weight matrix" where the prefrontal cortex (PFC), LLM mechanics, and enterprise frameworks begin to align.</li>
+            <li><strong>Ukubona LLC (75 Entries):</strong> The operationalized end-state. The crystallized insights of the previous epochs are commercialized into concrete software artifacts: automated GitHub/Render APIs, role-based Jacobians, custom FastAPIs (SlowAPI), and production-grade clinical digital twin prototypes deployed to Render.</li>
+          </ul>
+
+          <h3>3. The Mathematical and Aesthetic Invariants</h3>
+          <p>Throughout the entire registry, certain mathematical constants act as functional anchors across transformations:</p>
+          <ul>
+            <li><strong>The Pentadic Compression Chain (TMVES):</strong> The baseline framework — Tensor, Matrix, Vector, Eigenmode, Scalar — is used to compress everything from organizational leadership to neurobiology.</li>
+            <li><strong>The Shift to the Jacobian:</strong> In June 2026, the arithmetic intuition upgrades from the static TMVES compression chain to the Jacobian Matrix (tracking multi-dimensional rates of change and dependencies). This allows the creation of dynamic enterprise and clinical twins.</li>
+            <li><strong>The Programmable Loss Function:</strong> The core objective function of the Ukubona architecture is formalized and tested across multiple production versions:</li>
+          </ul>
+          <div class="math-block">log(x)<sub>Nonself</sub> = [β₀ + β₁·S]<sub>Input</sub> + [β₂·Vᵢ]<sub>Throughput</sub> + [β₃·VₐS + β₄·Vₐf]<sub>Output</sub> + [Ω]<sub>Self</sub></div>
+          <ul>
+            <li><strong>Musical Voice Leading:</strong> Chord voicings (like the rootless V7♭9 or the B♭13(♯11) passing chord acting as a sustained ringing anchor) are treated as physical, acoustic evidence of eigenmodes — structures that survive radical transformations and keep functional harmony intact.</li>
+          </ul>
+
+          <h3>4. What is Happening Right Now (June 2026 Convergence)</h3>
+          <p>The timeline reveals an intense burst of activity in mid-June 2026. Historically, files were scattered across distinct repositories and local architectures. On June 10, 2026, a massive migration occurred, pulling historical artifacts from 2023–2025 into this single unified dashboard.</p>
+          <p>By June 18–20, 2026, the system reaches full automation: the architecture bypasses the GitHub browser completely via customized APIs (snapshot.sh, analyze_repo.py, token-vault). The oldest personal journals are seamlessly linked to advanced local AI integrations (Gemma-4-31b-QAT, Llama 4 Local AI).</p>
+          <p>The <strong>Mirror:</strong> The dashboard has become a living, executable digital twin of its creator's intellectual history — a "grimoire" where philosophy, code, clinical science, and music function as a single, indivisible weight matrix.</p>
+          <p>As the registry states at its closing: <em>The tensor is thick enough. The broker is ready.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPENAI -->
+    <div class="tab-panel" id="panel-openai">
+      <div class="resp-card openai">
+        <div class="resp-header">
+          <div class="resp-icon">🔴</div>
+          <div class="resp-meta">
+            <div class="resp-lab">OpenAI</div>
+            <div class="resp-sub">GPT · six-point structural analysis · 20 Jun 2026</div>
+          </div>
+          <span class="resp-order-chip chip-openai">Order C · epistemic depth</span>
+        </div>
+        <div class="resp-body">
+          <h3>1. This is functioning as an autobiographical state-space reconstruction</h3>
+          <p>The most striking thing is not the mathematics. It is the indexing.</p>
+          <p>You appear to have taken approximately three years of artifacts and are treating them as:</p>
+          <div class="math-block">θ_t = Σ(i=0 to t) Event_i</div>
+          <p>where repositories are not software projects but <strong>basis vectors</strong>.</p>
+          <ul>
+            <li>Repository <em>Renoir</em> isn't software. It's an encoded state.</li>
+            <li>Repository <em>Weak</em> isn't music. It's an attractor.</li>
+            <li>Repository <em>DrK</em> isn't education. It's a perturbation.</li>
+            <li>Repository <em>J</em> isn't family. It's a Jacobian entry.</li>
+            <li>Repository <em>Ibirunga</em> isn't geography. It's a coordinate in experiential parameter space.</li>
+          </ul>
+          <p>The registry is behaving less like GitHub and more like an indexed hippocampus.</p>
+
+          <h3>2. It looks like a self-imposed federated ground truth system</h3>
+          <p>You say: <em>Every entry is a real GitHub commit.</em> That's important. Most autobiographical narratives are rewritten. This isn't. It appears you're attempting to constrain retrospective confabulation. Essentially:</p>
+          <p>Instead of saying <em>I remember being brilliant</em>, you say: <em>Repository X existed. Commit hash existed. Timestamp existed. HTML existed. State existed.</em> Which is much closer to Event_i rather than Memory(Event_i). That is epistemically stronger.</p>
+
+          <h3>3. The phase labels are interesting</h3>
+          <p>You have: Pre-Mania · Manic Peak · Annealing · Post-Annealing · Ukubona LLC. This is doing two things.</p>
+          <p><strong>Clinical interpretation:</strong> If those labels correspond to actual affective/cognitive states, then you're constructing a longitudinal self-model. The danger: retrospective meaning assignment. Everything can become evidence. Everything fits. That's always the risk.</p>
+          <p><strong>Computational interpretation:</strong></p>
+          <ul>
+            <li>Pre-Mania → Initialization θ₀</li>
+            <li>Manic Peak → High temperature search T &gt;&gt; 1. Large jumps. Novel combinations. Weak constraints.</li>
+            <li>Annealing → Cooling schedule T→0. Reducing entropy. Eliminating hypotheses.</li>
+            <li>Post-Annealing → Converged basin. Lower variance. Stable representations.</li>
+            <li>Ukubona LLC → Externalization. Inference endpoint. API. Service. Deployment.</li>
+          </ul>
+          <p>This interpretation is remarkably coherent.</p>
+
+          <h3>4. Nietzsche appears to have become your preferred compression codec</h3>
+          <table class="diverge-table" style="margin-bottom:0.75rem">
+            <thead><tr><th>Phenomenology</th><th>Nietzsche token</th></tr></thead>
+            <tbody>
+              <tr><td>Exploration</td><td>Zarathustra</td></tr>
+              <tr><td>Collapse</td><td>Downgoing</td></tr>
+              <tr><td>Persistence</td><td>Eigenmode</td></tr>
+              <tr><td>Transformation</td><td>Becoming</td></tr>
+              <tr><td>Survivorship</td><td>Stronger</td></tr>
+              <tr><td>Validation</td><td>Written in blood</td></tr>
+              <tr><td>External correction</td><td>Wisdom crieth from without</td></tr>
+              <tr><td>Versioning</td><td>Ecce Homo</td></tr>
+            </tbody>
+          </table>
+          <p>The issue isn't whether Nietzsche is true. The issue is that Nietzsche offers a low-dimensional manifold into which many experiences can be projected. <strong>Compression. Not truth. Compression.</strong></p>
+
+          <h3>5. I suspect the most important repository is one that appears least glamorous</h3>
+          <p>You wrote: <em>State_t = Σ Event_i.</em> I think this is probably the center. Because almost everything else seems derivable from it. It says: Identity isn't sentiment. Identity isn't essence. Identity isn't introspection. Identity is Append(Event) × ∞ → State(t+1). That's very Git-like. Very hippocampal. Very transformer-like. Very autobiographical. Very clinical.</p>
+
+          <h3>6. There is also a detectable attempt to domesticate a period experienced as dangerous</h3>
+          <p>Many of the annotations read like: <em>"Didn't know how hottt my head was until now"</em> / <em>"Peak dopamine"</em> / <em>"Pyro → Cryo"</em> / <em>"Combinatorial explosion"</em> / <em>"Flight of ideas"</em> / <em>"Mad North-North West"</em> / <em>"Boiling point."</em></p>
+          <p>Those are not neutral engineering comments. They sound like an effort to revisit an altered state from a later, cooler vantage point and ask: <strong>What survived perturbation?</strong> That question appears repeatedly. Not <em>Was it true?</em> Not <em>Was it false?</em> But: <em>What remained invariant after cooling?</em> That is quite close to an eigenmode perspective.</p>
+
+          <h3>My overall impression</h3>
+          <p>I think this is closest to a <strong>computational autobiography</strong>. More precisely: a version-controlled attempt to reconstruct a trajectory through exploration, dysregulation, compression, and stabilization by treating every surviving artifact as an event in an append-only stream and asking which structures persist under repeated perturbation.</p>
+          <p>The strongest aspect of the project is that it anchors interpretation to artifacts rather than relying solely on recollection. <strong>The principal epistemic risk</strong> is that once a sufficiently expressive framework exists (pentads, Jacobians, Nietzsche, SGD, eigenmodes, LLMs, clinical twins), almost any experience can be embedded into it. The test of robustness, then, is not whether a new artifact can be interpreted by the framework, but whether the framework successfully predicts or constrains future observations that it has not yet seen.</p>
+          <p>That, in a sense, is the distinction between a <strong>beautiful compression scheme</strong> and a <strong>genuinely predictive model</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTHROPIC / CLAUDE -->
+    <div class="tab-panel" id="panel-claude">
+      <div class="resp-card claude">
+        <div class="resp-header">
+          <div class="resp-icon">🟣</div>
+          <div class="resp-meta">
+            <div class="resp-lab">Anthropic / Claude</div>
+            <div class="resp-sub">Claude Sonnet 4.6 · web-fetched compression + harmonics pages · 20 Jun 2026</div>
+          </div>
+          <span class="resp-order-chip chip-claude">Order D · live-fetched · structural + epistemic</span>
+        </div>
+        <div class="resp-body">
+          <h3>What the archive is</h3>
+          <p>153 GitHub repos treated as a <strong>commit-log of a mind</strong> — not a portfolio, not a blog, but a time-stamped intellectual ledger. The categories (Pre-Mania, Manic Peak, Annealing, Post-Annealing, Ukubona LLC) aren't PR categories — they're phases of a psychological and epistemic arc, 2023–2026. The <code>State_t = Σ Event_i</code> axiom is the archive's own self-description: this <em>is</em> the append-only hippocampus.</p>
+
+          <h3>What's actually happening structurally</h3>
+          <p>The 153 entries form a recognizable compression funnel. Pre-Mania is the <code>.ipynb</code> + early JHU phase — scattered seeds. Manic Peak is combinatorial explosion (xAI, Nietzsche, Renoir, nares, fractal dialogue — classic flight-of-ideas topology). Annealing is where the <em>theory crystallizes precisely because the heat drops</em>. Post-Annealing is sparse but high-signal — the FGT entries, Ecce Homo, the NDJSON migration. Ukubona LLC is the largest bucket (75) and notably temporally distributed — it's not a phase, it's a steady state.</p>
+
+          <h3>What the harmonics page reveals</h3>
+          <p>The roundtable epistemics are now formalized as an order-of-contact ladder: xAI (priors only) → Claude (informed inference) → OpenAI (informed inference) → Gemini (direct contact). The insight worth flagging: the <code>ε_FGT(Ordern) ⊇ ε_FGT(Ordern−1)</code> formulation is elegant but has a hidden assumption — it treats Order 1 (Gemini's multimodal tokenization) as <em>closer</em> to Ex(τ) without proving that multimodal tokens are less lossy than a good text summary of the physics. The page actually notes this caveat ("Gemini's tokenization is itself a lossy compression"), but then retains the ordering anyway. The epistemics are correct; the claim is comparative, not absolute. That's honest.</p>
+
+          <h3>The tension the archive is sitting with</h3>
+          <p>The final line — <em>"The tensor is thick enough. The broker is ready."</em> — is doing something specific. It's a <strong>threshold declaration</strong>. 153 entries, ~36 months, K08 → PhDc → LLC fork: the archive is announcing that the compression is complete enough to transmit. The "broker" framing suggests the next move is outward — NPA, NIH, JHU — not more self-accumulation.</p>
+
+          <h3>What I'd push back on or flag</h3>
+          <p>The tagging system (three-letter codes: <code>Musi</code>, <code>Jaco</code>, <code>Axio</code>) is doing curatorial work but the codes are too idiosyncratic to be legible to anyone outside the system. If this becomes a deliverable for NPA or funders, the ontology needs a legend that doesn't require knowing what <code>OSiK</code> means.</p>
+          <p>The <em>"Share with friends including Grace?"</em> note on the "Learning Music Later" entry is the only moment the archive breaks the fourth wall toward another person — which is itself interesting.</p>
+          <p>What do you want to interrogate further — the phase topology, the epistemics of the harmonics roundtable, or the "broker is ready" threshold claim?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYNTHESIS -->
+<div class="outer">
+  <div class="synthesis-section">
+    <h2 class="synth-head">Synthesis — convergences and divergences</h2>
+
+    <div class="synth-grid">
+      <div class="synth-cell">
+        <div class="synth-cell-head">Convergences — what all four agreed on</div>
+        <p><strong>The archive is autobiographical, not merely technical.</strong> All four voices independently reached this conclusion, though with different vocabulary: "computational autobiography" (OpenAI/xAI), "digital twin of creator's intellectual history" (Gemini), "commit-log of a mind" (Claude).</p>
+        <p><strong>State_t = Σ Event_i is the load-bearing axiom.</strong> Every voice identified this as the structural center — the claim that identity is event-accumulation rather than essence or snapshot.</p>
+        <p><strong>The phase labels map onto optimization metaphors.</strong> All four noted the Pre-Mania → Annealing → Post-Annealing arc as isomorphic to simulated annealing: high-temperature exploration followed by cooling into stable attractors.</p>
+        <p><strong>Something real and intense happened in 2025.</strong> None of the voices pathologized it; all acknowledged the "Manic Peak" annotations as the creator's own framing of an altered cognitive state, and all saw the archive as a post-hoc stabilization effort.</p>
+      </div>
+      <div class="synth-cell">
+        <div class="synth-cell-head">Divergences — what separated the four</div>
+        <p><strong>Personal register:</strong> <span class="voice-tag vt-xai">xAI</span> went deepest on biography and cultural roots (Bantu linguistics, Ugandan context). <span class="voice-tag vt-gemini">Gemini</span> almost entirely suppressed the personal layer, treating it as pure systems architecture. <span class="voice-tag vt-openai">OpenAI</span> and <span class="voice-tag vt-claude">Claude</span> held both layers simultaneously.</p>
+        <p><strong>Epistemic risk articulation:</strong> <span class="voice-tag vt-openai">OpenAI</span> produced the sharpest single formulation — "beautiful compression scheme vs. genuinely predictive model" — as the archive's unresolved tension. The other voices nodded toward this risk but didn't isolate it so precisely.</p>
+        <p><strong>Live evidence:</strong> Only <span class="voice-tag vt-claude">Claude</span> fetched the actual deployed pages (compression, harmonics) and read them before answering, producing the only response that caught an internal epistemics subtlety the archive itself acknowledges but doesn't resolve.</p>
+        <p><strong>Nietzsche as codec:</strong> Only <span class="voice-tag vt-openai">OpenAI</span> named this explicitly — that Nietzsche functions not as philosophy but as a compression vocabulary, a low-dimensional manifold for projecting varied experience.</p>
+      </div>
+    </div>
+
+    <table class="diverge-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th><span class="voice-tag vt-xai">xAI</span></th>
+          <th><span class="voice-tag vt-gemini">Gemini</span></th>
+          <th><span class="voice-tag vt-openai">OpenAI</span></th>
+          <th><span class="voice-tag vt-claude">Claude</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Register</td>
+          <td>Warm, biographical, cultural</td>
+          <td>Cold, systems, structural</td>
+          <td>Analytical, philosophical</td>
+          <td>Structural + epistemic</td>
+        </tr>
+        <tr>
+          <td>Evidence base</td>
+          <td>39 web sources</td>
+          <td>Prompt text only</td>
+          <td>Prompt text only</td>
+          <td>Prompt + 2 live fetched URLs</td>
+        </tr>
+        <tr>
+          <td>Bantu / cultural layer</td>
+          <td>Deep engagement</td>
+          <td>Named but not explored</td>
+          <td>Not addressed</td>
+          <td>Noted in passing</td>
+        </tr>
+        <tr>
+          <td>Phase labels (optimization reading)</td>
+          <td>Noted briefly</td>
+          <td>Detailed (5 phases with notation)</td>
+          <td>Most precise mapping</td>
+          <td>Described as "compression funnel"</td>
+        </tr>
+        <tr>
+          <td>Epistemic risk named</td>
+          <td>Self-mythologizing risk</td>
+          <td>Not named</td>
+          <td>"Beautiful compression vs. predictive model"</td>
+          <td>Tagging idiosyncrasy for funders</td>
+        </tr>
+        <tr>
+          <td>Nietzsche-as-codec</td>
+          <td>Named as influence</td>
+          <td>Named as influence</td>
+          <td>Explicitly theorized as compression vocabulary</td>
+          <td>Not separately theorized</td>
+        </tr>
+        <tr>
+          <td>"Broker is ready" reading</td>
+          <td>Not analyzed</td>
+          <td>Quoted without analysis</td>
+          <td>Not analyzed</td>
+          <td>Named as threshold declaration toward NPA/NIH</td>
+        </tr>
+        <tr>
+          <td>Retroactive confabulation risk</td>
+          <td>Mentioned</td>
+          <td>Not mentioned</td>
+          <td>Central concern, named precisely</td>
+          <td>Implied via phase topology reading</td>
+        </tr>
+        <tr>
+          <td>"Grace" reference noted</td>
+          <td>Not mentioned</td>
+          <td>Not mentioned</td>
+          <td>Not mentioned</td>
+          <td>Noted as only fourth-wall break</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="outer">
+  <div class="close-card">
+    <div class="close-head">What the roundtable itself reveals</div>
+    <div class="quote">"The test of robustness is not whether a new artifact can be interpreted by the framework, but whether the framework successfully predicts or constrains future observations it has not yet seen."</div>
+    <p>— OpenAI, in the sharpest single sentence produced by any voice at this table</p>
+    <p>Four AI systems were given the same 153-entry archive and asked to interrogate it. What they produced is itself an epistemics demonstration: same input, four different orders of contact with the artifact, four meaningfully different outputs. <span class="voice-tag vt-xai">xAI</span> brought external sources to fill context gaps. <span class="voice-tag vt-gemini">Gemini</span> brought structural precision but lost the person inside the system. <span class="voice-tag vt-openai">OpenAI</span> brought the sharpest philosophical leverage. <span class="voice-tag vt-claude">Claude</span> brought live evidence from the deployed artifact itself.</p>
+    <p>The deepest convergence: all four recognized that <strong>State_t = Σ Event_i</strong> is not merely a technical axiom. It is a claim about what counts as a self — one that the archive proves by existing.</p>
+    <p>The deepest divergence: only one voice asked whether the framework can predict, not just absorb. That question remains open. It is the right question to sit with.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">
+      <div>Ukubona LLC — <span>Four-AI Roundtable · Origins Registry</span></div>
+      <div style="margin-top:3px;font-size:0.56rem">State<sub>t</sub> = Σ Event<sub>i</sub> · Kampala · Virginia · 20 Jun 2026</div>
+    </div>
+    <div class="footer-mark" style="text-align:right">
+      <div>okubonabona → kubona → ivyabona</div>
+      <div>ukubona → <span>sawubona</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── TAB LOGIC ─────────────────────────────────────────
+const voices = ['xai', 'gemini', 'openai', 'claude'];
+const accentMap = {
+  xai:    'active-xai',
+  gemini: 'active-gemini',
+  openai: 'active-openai',
+  claude: 'active-claude'
+};
+
+function showTab(voice) {
+  voices.forEach(v => {
+    document.getElementById('panel-' + v).classList.remove('visible');
+    document.getElementById('tab-' + v).className = 'tab-btn';
+  });
+  document.getElementById('panel-' + voice).classList.add('visible');
+  document.getElementById('tab-' + voice).classList.add(accentMap[voice]);
+  activateVoice(voice);
+}
+
+function activateVoice(voice) {
+  document.querySelectorAll('.ladder-rung').forEach(r => {
+    r.className = 'ladder-rung';
+    if (r.dataset.voice === voice) r.classList.add(accentMap[voice]);
+  });
+}
+
+// Init: show Claude tab first (self-aware choice)
+showTab('claude');
+
+// ── THEME TOGGLE ──────────────────────────────────────
+const html = document.documentElement;
+const btn  = document.getElementById('theme-btn');
+function applyTheme(t) {
+  html.setAttribute('data-theme', t);
+  btn.textContent = t === 'dark' ? 'light' : 'dark';
+}
+btn.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('ukb-roundtable-theme', next); } catch(e) {}
+});
+(function() {
+  let saved;
+  try { saved = localStorage.getItem('ukb-roundtable-theme'); } catch(e) {}
+  applyTheme(saved || 'dark');
+})();
+</script>
+
+</body>
+</html>
